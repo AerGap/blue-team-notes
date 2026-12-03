@@ -1,4 +1,4 @@
-title: 20-网安技术
+﻿title: 20-网安技术
 description: 蓝队学习笔记 · Windows 主机排查与应急响应
 lang: zh-CN
 timezone: Asia/Shanghai
@@ -31,8 +31,8 @@ defaults:
       layout: note
 
 # 根目录的 dayN-*.md 是 Obsidian 编辑用的源文件（含 ![[...]] 语法），不参与构建；
-# 发布副本由 scripts/build_notes.py 生成到 notes/。
-# 注意：以 / 开头的模式才会启用 FNM_PATHNAME，否则 day*.md 会连 notes/day*.md 一起排除。
+# 发布副本由 scripts/build_notes.py 生成到 _notes/。
+# 注意：以 / 开头的模式才会启用 FNM_PATHNAME，否则 day*.md 会连 _notes/day*.md 一起排除。
 exclude:
   - Gemfile
   - Gemfile.lock
