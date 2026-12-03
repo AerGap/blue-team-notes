@@ -1,0 +1,36 @@
+---
+layout: default
+title: 首页
+---
+<section class="hero">
+  <p class="eyebrow">BLUE TEAM FIELD NOTES</p>
+  <h1>把每次实验，沉淀成可复用的排查方法。</h1>
+  <p class="hero-copy">记录 Windows 主机基线、持久化排查、安全日志关联与应急响应实践。内容以实验现象、验证命令和研判思路为主。</p>
+  <div class="hero-meta">
+    <span>{{ site.notes.size }} 篇笔记</span>
+    <span>Windows · 日志 · 持久化</span>
+  </div>
+</section>
+
+<section class="notes-section" id="notes">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">LATEST NOTES</p>
+      <h2>最近记录</h2>
+    </div>
+    <span class="section-count">按时间倒序</span>
+  </div>
+  <div class="note-list">
+    {% assign notes = site.notes | sort: 'date' | reverse %}
+    {% for note in notes %}
+      <a class="note-card" href="{{ note.url | relative_url }}">
+        <div class="note-card-top">
+          <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>
+          <span>阅读笔记 →</span>
+        </div>
+        <h3>{{ note.title }}</h3>
+        {% if note.summary %}<p>{{ note.summary }}</p>{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</section>

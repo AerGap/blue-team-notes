@@ -1,0 +1,29 @@
+title: 20-网安技术
+description: 蓝队学习笔记、Windows 主机排查与应急响应实验记录
+lang: zh-CN
+timezone: Asia/Shanghai
+url: ""
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+permalink: /notes/:title/
+
+collections:
+  notes:
+    output: true
+    permalink: /notes/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts
+  - vendor
