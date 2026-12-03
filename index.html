@@ -3,24 +3,17 @@ layout: default
 title: 首页
 ---
 <section class="hero">
-  <p class="eyebrow">BLUE TEAM FIELD NOTES</p>
-  <h1>把每次实验，沉淀成可复用的排查方法。</h1>
-  <p class="hero-copy">
-    从干净的 Windows 靶机出发，一步步拆解持久化手法、日志关联与应急响应流程。
-    每篇都包含可复现的命令、真实截图和研判要点。
-  </p>
+  <h1>Windows 主机排查与应急响应</h1>
   <div class="hero-meta">
-    <span><strong>{{ site.notes.size }}</strong> 篇笔记</span>
+    <span>{{ site.notes.size }} 篇笔记</span>
     <span class="dot">·</span>
-    <span>Windows 主机排查</span>
-    <span class="dot">·</span>
-    <span>持久化与日志</span>
+    <span>持久化 · 日志 · 取证</span>
   </div>
 </section>
 
 <section class="notes-section" id="notes">
   <div class="section-heading">
-    <h2>学习路径</h2>
+    <h2>笔记</h2>
     <span class="section-count">按 Day 顺序</span>
   </div>
 
@@ -34,12 +27,11 @@ title: 首页
         <time class="note-date" datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y-%m-%d" }}</time>
       </div>
       <h3>{{ note.title }}</h3>
-      {% if note.summary %}<p>{{ note.summary }}</p>{% endif %}
       <span class="arrow">→</span>
     </a>
     {%- endfor %}
   </div>
   {%- else -%}
-  <div class="empty-state">还没有笔记。在根目录新建 <code>day5-主题.md</code> 后运行 <code>scripts/build_notes.py</code>。</div>
+  <div class="empty-state">还没有笔记。</div>
   {%- endif -%}
 </section>
