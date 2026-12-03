@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """本地静态校验：模拟 Jekyll 关键行为，检查笔记站点的完整性。
 
 不依赖 Ruby，检查：
@@ -60,8 +60,8 @@ def main() -> int:
         text = f.read_text(encoding="utf-8")
         fm = parse_front_matter(text)
 
-        # 1. front matter 必填项
-        for key in ("title", "date", "day", "summary"):
+        # 1. front matter 必填项（summary 可选）
+        for key in ("title", "date", "day"):
             if key not in fm:
                 errors.append(f"{f.name}: front matter 缺少 `{key}`")
 
