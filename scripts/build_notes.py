@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """
 把根目录的 dayN-*.md（Obsidian 格式）生成为 notes/dayN-*.md（Jekyll 格式）。
 
@@ -17,7 +17,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTES_DIR = ROOT / "notes"
+# Jekyll 的 collection `notes` 从 _notes/ 目录读取，下划线前缀是必需的
+NOTES_DIR = ROOT / "_notes"
 
 # Obsidian 图片嵌入：![[Pasted image 20261201212851.png]] 或 ![[20261201212851.png]]
 OBSIDIAN_IMG = re.compile(r"!\[\[(?:Pasted image )?([^\]|#]+?)(?:\|[^\]]*)?\]\]")
@@ -74,7 +75,7 @@ def main() -> int:
             encoding="utf-8",
         )
         imgs = len(OBSIDIAN_IMG.findall(text)) + len(MD_IMG.findall(text))
-        print(f"  {src.name}  ->  notes/{out.name}  ({imgs} 张图)")
+        print(f"  {src.name}  ->  _notes/{out.name}  ({imgs} 张图)")
 
     print(f"\n完成，共 {len(sources)} 篇")
     return 0
