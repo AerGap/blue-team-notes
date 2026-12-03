@@ -1,4 +1,4 @@
-﻿title: 20-网安技术
+title: 20-网安技术
 description: 蓝队学习笔记 · Windows 主机排查与应急响应
 lang: zh-CN
 timezone: Asia/Shanghai
@@ -11,6 +11,10 @@ github: https://github.com/AerGap/blue-team-notes
 markdown: kramdown
 highlighter: rouge
 permalink: /notes/:title/
+
+# 笔记按学习计划编号，date 可能写成未来日期（还没到的 Day），
+# 默认 future: false 会导致这些笔记不生成页面，这里关掉该限制。
+future: true
 
 kramdown:
   input: GFM
