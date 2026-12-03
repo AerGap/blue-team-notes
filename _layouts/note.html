@@ -9,13 +9,10 @@ layout: default
 
 <article class="note-page">
   <div class="note-heading">
-    <p class="eyebrow">蓝队学习记录</p>
     <h1>{{ page.title }}</h1>
-    {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
     <div class="note-meta">
       {% if page.day %}<span class="day-badge">Day {{ page.day }}</span>{% endif %}
       {% if page.date %}<span>{{ page.date | date: "%Y-%m-%d" }}</span>{% endif %}
-      <span>{{ content | number_of_words }} 字</span>
     </div>
   </div>
 
