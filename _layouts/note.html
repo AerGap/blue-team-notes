@@ -1,14 +1,53 @@
 ---
 layout: default
 ---
+{%- assign ordered = site.notes | sort: 'day' -%}
+{%- assign idx = nil -%}
+{%- for n in ordered -%}
+  {%- if n.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+
 <article class="note-page">
   <div class="note-heading">
-    <p class="eyebrow">蓝队学习记录 · Day {{ page.day }}{% if page.date %} · {{ page.date | date: "%Y-%m-%d" }}{% endif %}</p>
+    <p class="eyebrow">蓝队学习记录</p>
     <h1>{{ page.title }}</h1>
     {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+    <div class="note-meta">
+      {% if page.day %}<span class="day-badge">Day {{ page.day }}</span>{% endif %}
+      {% if page.date %}<span>{{ page.date | date: "%Y-%m-%d" }}</span>{% endif %}
+      <span>{{ content | number_of_words }} 字</span>
+    </div>
   </div>
+
   <div class="note-content">
     {{ content }}
   </div>
-  <a class="back-link" href="{{ '/' | relative_url }}">← 返回全部笔记</a>
+
+  {%- if idx != nil -%}
+    {%- assign prev_i = idx | minus: 1 -%}
+    {%- assign next_i = idx | plus: 1 -%}
+    {%- if prev_i >= 0 or next_i < ordered.size -%}
+    <nav class="note-nav" aria-label="上一篇 / 下一篇">
+      {%- if prev_i >= 0 -%}
+        {%- assign p = ordered[prev_i] -%}
+        <a href="{{ p.url | relative_url }}">
+          <span class="dir">← 上一篇</span>
+          <span class="ttl">Day {{ p.day }} · {{ p.title }}</span>
+        </a>
+      {%- else -%}<span></span>{%- endif -%}
+      {%- if next_i < ordered.size -%}
+        {%- assign nx = ordered[next_i] -%}
+        <a class="next" href="{{ nx.url | relative_url }}">
+          <span class="dir">下一篇 →</span>
+          <span class="ttl">Day {{ nx.day }} · {{ nx.title }}</span>
+        </a>
+      {%- endif -%}
+    </nav>
+    {%- endif -%}
+  {%- endif -%}
+
+  <div class="note-footer">
+    <a class="back-link" href="{{ '/' | relative_url }}">← 返回全部笔记</a>
+    <a class="edit-link" href="{{ site.github }}/blob/main/{{ page.path }}" target="_blank" rel="noopener">在 GitHub 上查看</a>
+  </div>
 </article>
