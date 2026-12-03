@@ -2,7 +2,6 @@
 title: Windows 服务与 WMI 无文件持久化
 date: 2026-12-03
 day: 3
-summary: 通过服务、ServiceDll 与 WMI 事件订阅理解无文件持久化的植入方式和排查路径。
 ---
 
 # 1. 植入服务与 WMI 无文件后门
