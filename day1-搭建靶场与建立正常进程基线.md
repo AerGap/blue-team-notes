@@ -2,7 +2,6 @@
 title: 搭建靶场与建立"正常进程基线"
 date: 2026-12-01
 day: 1
-summary: 从干净的 Windows 11 靶机出发，建立进程树、启动项与服务的正常观察基线。
 ---
 
 在本地虚拟机准备一台干净的 Windows 11 靶机，安装 Process Explorer。
