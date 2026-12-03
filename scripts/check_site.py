@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """本地静态校验：模拟 Jekyll 关键行为，检查笔记站点的完整性。
 
 不依赖 Ruby，检查：
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTES = ROOT / "notes"
+NOTES = ROOT / "_notes"
 IMAGES = ROOT / "assets" / "images"
 
 errors: list[str] = []
@@ -48,7 +48,7 @@ def parse_front_matter(text: str) -> dict[str, str]:
 def main() -> int:
     files = sorted(NOTES.glob("*.md"))
     if not files:
-        errors.append("notes/ 下没有任何 .md 文件")
+        errors.append("_notes/ 下没有任何 .md 文件")
         report()
         return 1
 
