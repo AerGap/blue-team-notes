@@ -1,4 +1,4 @@
-# 20-网安技术
+﻿# 20-网安技术
 
 专题笔记与实验记录。**实验代码与环境放 `C:\Work\lab`，本目录只放笔记与结论**。
 
@@ -7,12 +7,12 @@
 ```
 20-网安技术/
 ├── day1-*.md ~ day4-*.md      ← Obsidian 源文件（编辑这里）
-├── notes/                     ← Jekyll 发布副本（由脚本生成，勿手改）
+├── _notes/                     ← Jekyll 发布副本（由脚本生成，勿手改）
 ├── assets/images/             ← 截图
 ├── assets/css/style.css
 ├── _layouts/                  ← default.html / note.html
 ├── scripts/
-│   ├── build_notes.py         ← 源文件 → notes/ 转换
+│   ├── build_notes.py         ← 源文件 → _notes/ 转换
 │   └── check_site.py          ← 站点完整性校验
 ├── _config.yml
 └── .github/workflows/pages.yml
@@ -50,14 +50,14 @@ summary: 一句话摘要
 ---
 ```
 
-## 为什么根目录和 notes/ 两套文件
+## 为什么根目录和 _notes/ 两套文件
 
 - **根目录 `dayN-*.md`** —— 用 Obsidian 编辑，图片用 `![[...]]` 内链，本地可以直接预览。
-- **`notes/dayN-*.md`** —— Jekyll 发布用，图片转成 `<figure>` + `relative_url`。
+- **`_notes/dayN-*.md`** —— Jekyll 发布用，图片转成 `<figure>` + `relative_url`。
 
 根目录的源文件已在 `_config.yml` 的 `exclude` 里排除，不会参与构建。
 
-**不要手改 `notes/` 里的文件**，下次跑脚本会被覆盖。
+**不要手改 `_notes/` 里的文件**，下次跑脚本会被覆盖。
 
 ## GitHub Pages
 
