@@ -21,9 +21,12 @@ defaults:
     values:
       layout: note
 
+# 根目录的 dayN-*.md 是 Obsidian 编辑用的源文件（含 ![[...]] 语法），
+# 不参与构建；发布副本由 scripts/build_notes.py 生成到 notes/。
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
   - scripts
   - vendor
+  - day*.md

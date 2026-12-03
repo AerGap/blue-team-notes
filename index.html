@@ -15,17 +15,17 @@ title: 首页
 <section class="notes-section" id="notes">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">LATEST NOTES</p>
-      <h2>最近记录</h2>
+      <p class="eyebrow">LEARNING PATH</p>
+      <h2>学习路径</h2>
     </div>
-    <span class="section-count">按时间倒序</span>
+    <span class="section-count">按 Day 顺序</span>
   </div>
   <div class="note-list">
-    {% assign notes = site.notes | sort: 'date' | reverse %}
+    {% assign notes = site.notes | sort: 'day' %}
     {% for note in notes %}
       <a class="note-card" href="{{ note.url | relative_url }}">
         <div class="note-card-top">
-          <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>
+          <time datetime="{{ note.date | date_to_xmlschema }}">Day {{ note.day }}</time>
           <span>阅读笔记 →</span>
         </div>
         <h3>{{ note.title }}</h3>

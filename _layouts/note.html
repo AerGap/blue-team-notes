@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="note-page">
   <div class="note-heading">
-    <p class="eyebrow">蓝队学习记录 · {{ page.date | date: "%Y-%m-%d" }}</p>
+    <p class="eyebrow">蓝队学习记录 · Day {{ page.day }}{% if page.date %} · {{ page.date | date: "%Y-%m-%d" }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
   </div>
